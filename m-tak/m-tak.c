@@ -107,14 +107,14 @@ main(int argc, char *argv[])
     char *cgroup_fname = NULL;
     FILE *cgroup_fp = NULL;
 
-	static const struct option longopts[] = {
-		{ "help", no_argument, NULL, 'h' },
+    static const struct option longopts[] = {
+        { "help", no_argument, NULL, 'h' },
         { "verbose", no_argument, NULL, 'v'},
         { "interactive", no_argument, NULL, 'i'},
         { "threads", required_argument, NULL, 't'},
         { "cgroup", required_argument, NULL, 'c'},
-		{ NULL, 0, NULL, 0 },
-	};
+        { NULL, 0, NULL, 0 },
+    };
 
     while ((o = getopt_long(argc, argv, "hvit:c:", longopts, NULL)) != -1) {
         switch (o) {
