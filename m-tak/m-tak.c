@@ -133,7 +133,7 @@ main(int argc, char *argv[])
             break;
         case 'c':
             if (asprintf(&cgroup_fname, "/sys/fs/cgroup/%s/cgroup.procs", optarg) < 0)
-                err(EXIT_FAILURE, "Memory exhausted");
+                errx(EXIT_FAILURE, "Memory exhausted");
             cgroup_fp = fopen(cgroup_fname, "a");
             if (!cgroup_fp)
                 err(EXIT_FAILURE, "Failed in opening %s", cgroup_fname);
@@ -175,7 +175,7 @@ main(int argc, char *argv[])
 
     if (cgroup_fp) {
         if (fprintf(cgroup_fp, "%d", getpid()) < 0)
-            err(EXIT_FAILURE, "Failed in writing the pid to %s", cgroup_fname);
+            errx(EXIT_FAILURE, "Failed in writing the pid to %s", cgroup_fname);
         free(cgroup_fname);
         fclose(cgroup_fp);
     }
