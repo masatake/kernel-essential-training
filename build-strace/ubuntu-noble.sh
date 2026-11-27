@@ -1,9 +1,12 @@
 # podman run --privileged --rm -ti docker.io/library/ubuntu:noble /bin/bash
 
+O=masatake-agent
+B=kvm-snapshot
+
 apt update
 apt -y install autoconf automake make gcc git libdw-dev diffutils gawk
 if ! [ -e ubuntu-noble-strace-kvm ]; then
-    git clone --branch='kvm-snapshot#20251024-0'  --single-branch http://github.com/masatake/strace ubuntu-noble-strace-kvm
+    git clone --branch="$B"  --single-branch http://github.com/"$O"/strace ubuntu-noble-strace-kvm
 fi
 (
     cd ubuntu-noble-strace-kvm

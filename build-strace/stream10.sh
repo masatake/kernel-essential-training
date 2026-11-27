@@ -1,6 +1,9 @@
 # podman pull quay.io/centos/centos:stream10
 set -xe
 
+O=masatake-agent
+B=kvm-snapshot
+
 $SUDO dnf -y install \
      --enablerepo=baseos \
      --enablerepo=appstream \
@@ -13,7 +16,7 @@ $SUDO dnf -y \
      builddep strace
 
 if ! [ -e stream10-strace-kvm ]; then
-    git clone --branch='kvm-snapshot#20251024-0'  --single-branch http://github.com/masatake/strace stream10-strace-kvm
+    git clone --branch="$B"  --single-branch http://github.com/"$O"/strace stream10-strace-kvm
 fi
 (
     cd stream10-strace-kvm

@@ -1,5 +1,8 @@
 set -xe
 
+O=masatake-agent
+B=kvm-snapshot
+
 $SUDO dnf -y install \
      --enablerepo=rhel-10-for-x86_64-baseos-rpms \
      --enablerepo=rhel-10-for-x86_64-appstream-rpms \
@@ -15,7 +18,7 @@ $SUDO dnf -y \
      builddep strace
 
 if ! [ -e rhel10-strace-kvm ]; then
-    git clone --branch='kvm-snapshot#20251024-0'  --single-branch http://github.com/masatake/strace rhel10-strace-kvm
+    git clone --branch="$B"  --single-branch http://github.com/$O/strace rhel10-strace-kvm
 fi
 (
     cd rhel10-strace-kvm
